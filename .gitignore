@@ -1,0 +1,13 @@
+# Lazy.nvim 锁定文件（可选：保留可以确保所有机器版本一致，删除则每台机器各自取最新）
+# lazy-lock.json
+
+# Mason 安装的 LSP server（机器本地）
+mason/
+
+# 备份文件
+*.bak
+*.swp
+*~
+
+# OS
+.DS_Store

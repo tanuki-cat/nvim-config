@@ -1,0 +1,21 @@
+------------------------------------------------------------
+-- Treesitter (main 分支新 API)
+------------------------------------------------------------
+require("nvim-treesitter").install({
+  "lua", "vim", "vimdoc", "query",
+  "bash", "json", "yaml", "toml",
+  "javascript", "typescript", "tsx", "html", "css",
+  "go", "rust", "python",
+  "markdown", "markdown_inline",
+  "gitcommit", "diff",
+})
+
+vim.api.nvim_create_autocmd("FileType", {
+  callback = function(args)
+    local ft = vim.bo[args.buf].filetype
+    local lang = vim.treesitter.language.get_lang(ft)
+    if lang and pcall(vim.treesitter.start, args.buf, lang) then
+      vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+    end
+  end,
+})
