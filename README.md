@@ -23,10 +23,10 @@
 
 ## 安装
 
-\`\`\`bash
-git clone https://github.com/你的用户名/nvim-config.git ~/.config/nvim
+```bash
+git clone https://github.com/tanuki-cat/nvim-config.git ~/.config/nvim
 nvim
-\`\`\`
+```
 
 首次启动 lazy.nvim 会自动下载插件，Mason 会自动安装 LSP servers。
 
